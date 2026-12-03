@@ -189,6 +189,8 @@ IMG_TAG = re.compile(r"<img[^>]*?src=\"(https?://[^\"]+)\"[^>]*>", re.I)
 def parse_body(body):
     body = (body or "").replace("\r\n", "\n")
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    # 이슈를 만들 때 자동으로 붙는 서명 줄은 게시하지 않는다 (2026-12-03 글에 그대로 올라감)
+    body = re.sub(r"\n*-{3,}\s*\n+_?Generated (by|with) \[Claude Code\]\([^)]*\)_?\s*", "\n", body)
     main, _, reply = body.partition(REPLY_MARK)
     images = [m.group(1) for m in IMG_MD.finditer(main)] + [m.group(1) for m in IMG_TAG.finditer(main)]
     text = IMG_TAG.sub("", IMG_MD.sub("", main))
