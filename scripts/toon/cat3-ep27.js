@@ -300,7 +300,8 @@ const p1 = panelF('#2b2f4a',
 const p2 = panelF('#2b2f4a',
   moon + bedBg + head(300, 520, 1.3, '#3b2a20', false) + phone(640, 560, 0.9, false) +
   `<g transform="rotate(-8 640 520)">${cat(640, 470, 0.6, 'sleep')}</g>` +
-  `<text x="820" y="300" font-family="SUIT" font-weight="900" font-size="66" fill="#ffd83d">철퍼덕</text>`,
+  `<text x="820" y="420" font-family="SUIT" font-weight="900" font-size="66" fill="#ffd83d">철퍼덕</text>` +
+  bubble(40, 60, 560, '어? 화면 어디 갔어', 260),
   '화면 위에 철퍼덕');
 const p3 = panelF('#fff3e6',
   `<rect x="0" y="700" width="1080" height="380" fill="#f2dcc4"/>` + happyHead(330, 500, 1.4, '#7fa7d9') +
