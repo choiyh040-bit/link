@@ -274,32 +274,39 @@ const lightBeam = `<path d="M380 150 L700 150 L860 880 L220 880Z" fill="#fff3c4"
 const zzz = `<text x="760" y="520" font-family="SUIT" font-weight="900" font-size="64" fill="#c9d3ff">z</text><text x="820" y="460" font-family="SUIT" font-weight="900" font-size="80" fill="#c9d3ff">Z</text>`;
 
 
-// ep27 연말 선물
-function gift(x, y, s, c) {
+// ep27 월요병 집사
+function happyHead(x, y, s, shirt) {
   return `<g transform="translate(${x},${y}) scale(${s})">
-    <rect x="-90" y="-60" width="180" height="140" rx="10" fill="${c}" stroke="${INK}" stroke-width="7"/>
-    <rect x="-100" y="-90" width="200" height="40" rx="8" fill="${c}" stroke="${INK}" stroke-width="7"/>
-    <rect x="-14" y="-90" width="28" height="170" fill="#ffd83d" stroke="${INK}" stroke-width="5"/>
-    <path d="M0 -90 c-50 -60 -95 -10 -35 0 M0 -90 c50 -60 95 -10 35 0" stroke="#ffd83d" stroke-width="14" fill="none"/></g>`;
+    <rect x="-75" y="45" width="150" height="150" rx="50" fill="${shirt}" stroke="${INK}" stroke-width="5"/>
+    <circle r="62" fill="#ffd9c2" stroke="${INK}" stroke-width="5"/>
+    <path d="M-62 -5 q62 -90 124 0 q-12 -62 -62 -64 q-50 2 -62 64Z" fill="#3b2a20"/>
+    <path d="M-34 4 q12 -14 24 0 M10 4 q12 -14 24 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-16 28 q16 16 32 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-38" cy="22" rx="12" ry="7" fill="#f4a7b4" opacity=".8"/><ellipse cx="38" cy="22" rx="12" ry="7" fill="#f4a7b4" opacity=".8"/></g>`;
 }
-const floorG = `<rect x="0" y="780" width="1080" height="300" fill="#f2dcc4"/>`;
-const p1 = panelF('#fdf3e7',
-  floorG + head(330, 560, 1.3, '#3b2a20', false) + gift(620, 700, 0.9, '#e8343a') + gift(820, 720, 0.75, '#3b6fd6') +
-  cat(950, 640, 0.35, 'wide'),
-  '연말 선물 포장하는 집사');
-const p2 = panelF('#eef0f4',
-  floorG + gift(300, 700, 0.9, '#e8343a') + gift(480, 720, 0.75, '#3b6fd6') + gift(390, 560, 0.6, '#3e9a5a') +
-  cat(800, 620, 0.8, 'side') +
-  bubble(420, 60, 600, '...내 건 없냥?', 760),
-  '선물 더미 보는 턱시');
-const p3 = panelF('#fff0f3',
-  floorG + `<g transform="translate(540,760)"><rect x="-260" y="-140" width="520" height="220" rx="14" fill="#e8343a" stroke="${INK}" stroke-width="8"/>
-    <rect x="-24" y="-140" width="48" height="220" fill="#ffd83d" stroke="${INK}" stroke-width="5"/></g>` +
-  cat(540, 520, 0.7, 'sparkle', { mouthOpen: true }) +
-  `<path d="M540 470 c-70 -60 -120 -10 -45 0 M540 470 c70 -60 120 -10 45 0" stroke="#ffd83d" stroke-width="18" fill="none" transform="translate(0,-95)"/>` +
-  heart(170, 330, 0.9, '#ff8fa3') + heart(910, 300, 0.7, '#ffc2cf') +
-  bubble(60, 30, 720, '내가 집사 선물이다냥', 300),
-  '올해 연말 선물은 턱시');
+
+function phone(x, y, s, catOn) {
+  return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-110" y="-180" width="220" height="360" rx="30" fill="${INK}"/>
+    <rect x="-95" y="-155" width="190" height="310" rx="16" fill="#cfe3f7"/>
+    <text x="0" y="-60" font-family="SUIT" font-weight="900" font-size="34" fill="#5b6170" text-anchor="middle">월요일</text>
+    <text x="0" y="0" font-family="SUIT" font-weight="900" font-size="34" fill="#5b6170" text-anchor="middle">출근 D-1</text></g>`;
+}
+const bedBg = `<rect x="0" y="700" width="1080" height="380" fill="#8fb3e0"/><rect x="0" y="690" width="1080" height="30" fill="#6f94c4"/>`;
+const moon = `<circle cx="930" cy="130" r="50" fill="#fff6c9"/><circle cx="950" cy="115" r="46" fill="#2b2f4a"/>`;
+const p1 = panelF('#2b2f4a',
+  moon + bedBg + head(380, 520, 1.4, '#3b2a20', true) + phone(680, 520, 0.9, false) +
+  bubble(60, 60, 560, '내일 월요일...', 300),
+  '일요일 밤 11시');
+const p2 = panelF('#2b2f4a',
+  moon + bedBg + head(300, 520, 1.3, '#3b2a20', false) + phone(640, 560, 0.9, false) +
+  `<g transform="rotate(-8 640 520)">${cat(640, 470, 0.6, 'sleep')}</g>` +
+  `<text x="820" y="300" font-family="SUIT" font-weight="900" font-size="66" fill="#ffd83d">철퍼덕</text>`,
+  '화면 위에 철퍼덕');
+const p3 = panelF('#fff3e6',
+  `<rect x="0" y="700" width="1080" height="380" fill="#f2dcc4"/>` + happyHead(330, 500, 1.4, '#7fa7d9') +
+  cat(760, 600, 0.8, 'sparkle', { mouthOpen: true }) + heart(560, 330, 0.9, '#ff8fa3') +
+  bubble(420, 60, 620, '폰 말고 나 봐라냥', 760),
+  '월요병엔 턱시');
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
