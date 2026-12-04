@@ -306,7 +306,11 @@ const p2 = panelF('#2b2f4a',
 const p3 = panelF('#fff3e6',
   `<rect x="0" y="700" width="1080" height="380" fill="#f2dcc4"/>` + happyHead(330, 500, 1.4, '#7fa7d9') +
   cat(760, 600, 0.8, 'sparkle', { mouthOpen: true }) + heart(560, 330, 0.9, '#ff8fa3') +
-  bubble(420, 60, 620, '폰 말고 나 봐라냥', 760),
+  `<g><rect x="300" y="40" width="740" height="190" rx="70" fill="#fff" stroke="${INK}" stroke-width="7"/>
+   <path d="M740 226 l30 54 l26 -56" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+   <rect x="736" y="216" width="66" height="16" fill="#fff"/>
+   <text x="670" y="122" font-family="SUIT" font-weight="900" font-size="50" fill="${INK}" text-anchor="middle">폰 말고 나 봐라냥</text>
+   <text x="670" y="190" font-family="SUIT" font-weight="900" font-size="50" fill="#e8343a" text-anchor="middle">내가 월요병 치료제</text></g>`,
   '월요병엔 턱시');
 (async () => {
   const browser = await chromium.launch();
