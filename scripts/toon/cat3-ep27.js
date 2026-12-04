@@ -274,44 +274,52 @@ const lightBeam = `<path d="M380 150 L700 150 L860 880 L220 880Z" fill="#fff3c4"
 const zzz = `<text x="760" y="520" font-family="SUIT" font-weight="900" font-size="64" fill="#c9d3ff">z</text><text x="820" y="460" font-family="SUIT" font-weight="900" font-size="80" fill="#c9d3ff">Z</text>`;
 
 
-// ep27 월요병 집사
-function happyHead(x, y, s, shirt) {
+function furBits(x, y, w, h, n) {
+  let f = '';
+  for (let i = 0; i < n; i++) {
+    const fx = x + (i * 97 + i * i * 13) % w, fy = y + (i * 53 + i * i * 7) % h, r = (i * 37) % 180;
+    f += `<path d="M${fx} ${fy} q8 -6 16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(${r} ${fx} ${fy})"/>`;
+  }
+  return f;
+}
+function coatPerson(x, y, s, face, fur) {
+  const eyes = face === 'shock'
+    ? `<circle cx="-22" cy="0" r="9" fill="${INK}"/><circle cx="22" cy="0" r="9" fill="${INK}"/><ellipse cx="0" cy="34" rx="10" ry="13" fill="${INK}"/>`
+    : `<path d="M-34 0 h22 M12 0 h22" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M-14 34 q14 -10 28 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
   return `<g transform="translate(${x},${y}) scale(${s})">
-    <rect x="-75" y="45" width="150" height="150" rx="50" fill="${shirt}" stroke="${INK}" stroke-width="5"/>
-    <circle r="62" fill="#ffd9c2" stroke="${INK}" stroke-width="5"/>
-    <path d="M-62 -5 q62 -90 124 0 q-12 -62 -62 -64 q-50 2 -62 64Z" fill="#3b2a20"/>
-    <path d="M-34 4 q12 -14 24 0 M10 4 q12 -14 24 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M-16 28 q16 16 32 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <ellipse cx="-38" cy="22" rx="12" ry="7" fill="#f4a7b4" opacity=".8"/><ellipse cx="38" cy="22" rx="12" ry="7" fill="#f4a7b4" opacity=".8"/></g>`;
+    <path d="M-170 380 L-150 120 Q0 70 150 120 L170 380Z" fill="#26262c" stroke="${INK}" stroke-width="7"/>
+    <path d="M-40 110 L0 230 L40 110" fill="#e8e8ee" stroke="${INK}" stroke-width="5"/>
+    ${fur ? furBits(-150, 130, 300, 240, 26) : ''}
+    <circle cx="0" cy="0" r="78" fill="#ffd9c2" stroke="${INK}" stroke-width="7"/>
+    <path d="M-78 -5 q78 -120 156 0 q-14 -80 -78 -82 q-64 2 -78 82Z" fill="#3b2a20"/>${eyes}
+    ${face === 'sweat' ? `<path d="M80 -40 q-14 26 0 38 q14 -12 0 -38Z" fill="#7cc8ff" stroke="#3b8fd6" stroke-width="4"/>` : ''}</g>`;
 }
 
-function phone(x, y, s, catOn) {
-  return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-110" y="-180" width="220" height="360" rx="30" fill="${INK}"/>
-    <rect x="-95" y="-155" width="190" height="310" rx="16" fill="#cfe3f7"/>
-    <text x="0" y="-60" font-family="SUIT" font-weight="900" font-size="34" fill="#5b6170" text-anchor="middle">월요일</text>
-    <text x="0" y="0" font-family="SUIT" font-weight="900" font-size="34" fill="#5b6170" text-anchor="middle">출근 D-1</text></g>`;
+// ep27 턱시도 월요병 (출근 방해)
+function coat(x, y, s, fur) {
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M-150 -170 Q0 -210 150 -170 L230 120 L170 140 L130 -40 L130 230 L-130 230 L-130 -40 L-170 140 L-230 120Z" fill="#26262c" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M-40 -190 L0 -60 L40 -190" fill="#e8e8ee" stroke="${INK}" stroke-width="6"/>
+    <path d="M0 -60 V230" stroke="#3a3a44" stroke-width="6"/>
+    ${fur ? furBits(-200, -150, 400, 360, 34) : ''}</g>`;
 }
-const bedBg = `<rect x="0" y="700" width="1080" height="380" fill="#8fb3e0"/><rect x="0" y="690" width="1080" height="30" fill="#6f94c4"/>`;
-const moon = `<circle cx="930" cy="130" r="50" fill="#fff6c9"/><circle cx="950" cy="115" r="46" fill="#2b2f4a"/>`;
+const hanger = (x, y) => `<path d="M${x} ${y} q0 -30 20 -30 q20 0 20 20" stroke="#9aa0a6" stroke-width="8" fill="none"/><path d="M${x - 170} ${y + 70} L${x} ${y} L${x + 170} ${y + 70}" stroke="#9aa0a6" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+const nightBg = `<circle cx="930" cy="130" r="50" fill="#fff6c9"/><circle cx="950" cy="115" r="46" fill="#2b2f4a"/>`;
+const sunBg = `<circle cx="930" cy="140" r="60" fill="#ffd36b"/>`;
 const p1 = panelF('#2b2f4a',
-  moon + bedBg + head(380, 520, 1.4, '#3b2a20', true) + phone(680, 520, 0.9, false) +
-  bubble(60, 60, 560, '내일 월요일...', 300),
-  '일요일 밤 11시');
-const p2 = panelF('#2b2f4a',
-  moon + bedBg + head(300, 520, 1.3, '#3b2a20', false) + phone(640, 560, 0.9, false) +
-  `<g transform="rotate(-8 640 520)">${cat(640, 470, 0.6, 'sleep')}</g>` +
-  `<text x="820" y="420" font-family="SUIT" font-weight="900" font-size="66" fill="#ffd83d">철퍼덕</text>` +
-  bubble(40, 60, 560, '어? 화면 어디 갔어', 260),
-  '화면 위에 철퍼덕');
-const p3 = panelF('#fff3e6',
-  `<rect x="0" y="700" width="1080" height="380" fill="#f2dcc4"/>` + happyHead(330, 500, 1.4, '#7fa7d9') +
-  cat(760, 600, 0.8, 'sparkle', { mouthOpen: true }) + heart(560, 330, 0.9, '#ff8fa3') +
-  `<g><rect x="300" y="40" width="740" height="190" rx="70" fill="#fff" stroke="${INK}" stroke-width="7"/>
-   <path d="M740 226 l30 54 l26 -56" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-   <rect x="736" y="216" width="66" height="16" fill="#fff"/>
-   <text x="670" y="122" font-family="SUIT" font-weight="900" font-size="50" fill="${INK}" text-anchor="middle">폰 말고 나 봐라냥</text>
-   <text x="670" y="190" font-family="SUIT" font-weight="900" font-size="50" fill="#e8343a" text-anchor="middle">내가 월요병 치료제</text></g>`,
-  '월요병엔 턱시');
+  nightBg + hanger(640, 200) + coat(640, 470, 0.95, false) + head(260, 560, 1.3, '#3b2a20', true) +
+  bubble(40, 60, 520, '내일 이거 입어야지', 220),
+  '일요일 밤, 출근 옷 꺼내 둔 집사');
+const p2 = panelF('#fdf3e7',
+  sunBg + `<rect x="0" y="780" width="1080" height="300" fill="#f2dcc4"/>` +
+  coat(560, 640, 0.8, true) +
+  cat(560, 600, 0.62, 'sleep') +
+  `<text x="120" y="300" font-family="SUIT" font-weight="900" font-size="100" fill="#e8343a">!?</text>`,
+  '월요일 아침, 출근 옷 위에 턱시');
+const p3 = panelF('#eef0f4',
+  coat(780, 640, 0.7, true) + cat(400, 620, 0.85, 'wide') +
+  bubble(80, 50, 600, '오늘 가지 마라냥', 360),
+  '턱시도 월요병 있음');
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
