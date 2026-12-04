@@ -317,7 +317,8 @@ const p2 = panelF('#fdf3e7',
   `<text x="120" y="300" font-family="SUIT" font-weight="900" font-size="100" fill="#e8343a">!?</text>`,
   '월요일 아침, 출근 옷 위에 턱시');
 const p3 = panelF('#eef0f4',
-  coat(780, 640, 0.7, true) + cat(400, 620, 0.85, 'wide') +
+  coat(780, 640, 0.7, true) + cat(400, 620, 0.85, 'wide') + tears(400, 575, 0.85) +
+  `<text x="560" y="470" font-family="SUIT" font-weight="900" font-size="64" fill="#3b8fd6" transform="rotate(8 560 470)">뚝뚝</text>` +
   bubble(80, 50, 600, '오늘 가지 마라냥', 360),
   '턱시도 월요병 있음');
 (async () => {
