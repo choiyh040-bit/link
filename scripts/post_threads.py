@@ -211,14 +211,21 @@ def public_url(number, url, idx):
     return stored
 
 
+MAX_LINKS = 5   # 스레드 글 하나에 서로 다른 링크 5개까지 (2026-12-05 레인부츠 12개 댓글이 거절됨)
+
+
+def count_links(text):
+    return len(set(re.findall(r"https?://\S+", text)))
+
+
 def split_reply(reply):
-    """빈 줄 단위 문단을 500자 안쪽 덩어리로 묶는다."""
+    """빈 줄 단위 문단을 500자·링크 5개 안쪽 덩어리로 묶는다."""
     chunks, cur = [], ""
     for para in [p.strip() for p in reply.split("\n\n") if p.strip()]:
         if len(para) > MAX_CHARS:
             raise PostError(f"댓글 문단 하나가 {len(para)}자예요. {MAX_CHARS}자 안으로 줄여 주세요.")
         cand = f"{cur}\n\n{para}" if cur else para
-        if len(cand) > MAX_CHARS:
+        if cur and (len(cand) > MAX_CHARS or count_links(cand) > MAX_LINKS):
             chunks.append(cur)
             cand = para
         cur = cand
