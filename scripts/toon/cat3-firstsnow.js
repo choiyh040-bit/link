@@ -284,7 +284,7 @@ const p2 = panelF('#2b2f4a',
 const p3 = panelF('#2b2f4a',
   snowWin(300, 160, 480, 440, true) + cat(540, 640, 0.7, 'sparkle', { mouthOpen: true }) +
   bubble(110, 20, 600, '이게 진짜 첫눈이다냥!', 330),
-  '턱시 기준 첫눈은 오늘');
+  '집사들 집에 조심해서 들어가');
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
