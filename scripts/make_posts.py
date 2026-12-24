@@ -345,7 +345,7 @@ def hook_lines(s):
     else:
         lines.append(f"{amount}{fmt(s['sale'])}원" + (f", {s['pct']}% 할인임" if s["pct"] else "임"))
     trust = [x for x in [s.get("rank", ""), f"리뷰 {s['reviews']:,}개 평점 {s['rating']:.1f}" if s.get("reviews") and s["reviews"] >= 100 and s.get("rating") else ""] if x]
-    if trust:   # 순위·리뷰가 없으면 줄을 비운다 (급함은 단점 줄이 맡는다)
+    if trust:   # 순위·리뷰가 없으면 줄을 비운다
         lines.append(" · ".join(trust))
     return lines
 
@@ -358,27 +358,6 @@ BANNED = ["강추", "꿀템", "삶의 질", "삶의질", "인생템", "완벽", 
 MAX_BODY = 300   # 길면 안 읽는다 (레퍼런스 프롬프트 규칙)
 
 
-def downside(s):
-    """단점 1개. 상품명에 있는 사실(무게·수량·크기·사이즈)에서만 만든다. 모르면 선착순 사실로."""
-    name, cat = s["name"], category(s["name"])[0]
-    liters = re.search(r"(\d+)\s*L\b", name)
-    if cat in ("고기", "반찬") and s.get("grams", 0) >= 1000:
-        return "양 많아서 혼자면 소분해서 얼려야 됨"
-    if cat == "음료" and s["qty"] >= 6:
-        return "한 번에 와서 둘 자리는 있어야 됨"
-    if cat == "계란" and s["qty"] >= 30:
-        return "양 많아서 빨리 먹을 집 아니면 좀 버거움"
-    if cat == "수납" and liters and int(liters.group(1)) >= 100:
-        return f"{liters.group(1)}L라 생각보다 큼, 둘 자리 먼저 재 봐야 됨"
-    if cat == "침구" and re.search(r"\bSS\b|\bS\b|슈퍼싱글|싱글", name):
-        return "SS 사이즈라 혼자 쓰는 용임" if "SS" in name or "슈퍼싱글" in name else "싱글 사이즈라 혼자 쓰는 용임"
-    if cat == "과일" and s.get("grams", 0) >= 3000:
-        return "양 많아서 빨리 먹어야 됨"
-    if is_coupang(s["link"]):
-        return "쿠팡 가격은 자주 바뀌어서 들어가서 다시 봐야 됨"
-    return "선착순 특가라 금방 끝날 수 있는 게 단점임"
-
-
 def lint(main):
     """금지어·길이 검사. 문제가 있으면 초안 요약에 적는다."""
     issues = [f"금지어 `{w}`" for w in BANNED if w in main]
@@ -389,7 +368,7 @@ def lint(main):
 
 def single_post(s):
     lines = hook_lines(s)
-    lines += [downside(s), "", "링크는 댓글에 둠"]
+    lines += ["", "링크는 댓글에 둠"]   # 단점 줄은 뺀다 (2026-12-24 사용자 결정)
     main = "\n".join(lines + [tag_line([s])])   # 광고 표시는 본문 맨 끝 해시태그 (2026-10-28 사용자 결정)
     reply = f"{s['disc']}\n\n{item_line(s)}"
     return main, reply
